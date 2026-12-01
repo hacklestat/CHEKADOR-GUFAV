@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checador Virtual | Negocios GUFAV</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1a1a1d 0%, #09090b 100%);
+      padding: 16px;
+      color: #f4f4f5;
+    }
+
+    .card {
+      background: #121215;
+      width: 100%;
+      max-width: 400px;
+      padding: 28px 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(220, 38, 38, 0.45);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    /* Si tu archivo en Drive es PNG con fondo transparente y letras blancas,
+       puedes borrar background y padding de .logo-img */
+    .logo-img {
+      max-width: 145px;
+      max-height: 120px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .subtitulo {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #ef4444;
+    }
+
+    .reloj {
+      text-align: center;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 16px 0 4px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+    }
+
+    .fecha {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #a1a1aa;
+      margin-bottom: 24px;
+      text-transform: capitalize;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e4e4e7;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border: 1px solid #2e2e36;
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #1c1c21;
+      color: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input::placeholder {
+      color: #71717a;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    }
+
+    select option {
+      background: #1c1c21;
+      color: #ffffff;
+    }
+
+    .botones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    button {
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #ffffff;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-entrada {
+      background: #16a34a;
+    }
+
+    .btn-salida {
+      background: #dc2626;
+    }
+
+    #estado {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      text-align: center;
+      display: none;
+    }
+
+    .info {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+    }
+
+    .ok {
+      background: rgba(22, 163, 74, 0.15);
+      border: 1px solid rgba(22, 163, 74, 0.4);
+      color: #86efac;
+    }
+
+    .error {
+      background: rgba(220, 38, 38, 0.15);
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo-wrap">
+      <img
+        class="logo-img"
+        src="https://drive.google.com/thumbnail?id=1Dud31YXxUqtYUoj7aiG-FE_oaZuH6RQK&sz=w600"
+        onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1Dud31YXxUqtYUoj7aiG-FE_oaZuH6RQK';"
+        alt="Logo Negocios GUFAV"
+      >
+    </div>
+
+    <h1>Registro de Asistencia</h1>
+    <div class="subtitulo">Negocios GUFAV</div>
+
+    <div class="reloj" id="reloj">--:--:--</div>
+    <div class="fecha" id="fecha">Cargando fecha...</div>
+
+    <label for="empleado">Nombre del empleado</label>
+    <input type="text" id="empleado" placeholder="Ej. Juan Pérez" autocomplete="name">
+
+    <label for="sucursal">Sucursal / Área</label>
+    <select id="sucursal">
+      <option value="" disabled selected>Seleccionar sucursal</option>
+      <option value="Valle">Valle</option>
+      <option value="Jaral">Jaral</option>
+      <option value="Cortazar">Cortazar</option>
+      <option value="Irapuato">Irapuato</option>
+      <option value="Evobike">Evobike</option>
+    </select>
+
+    <div class="botones">
+      <button class="btn-entrada" id="btnEntrada" onclick="registrar('Entrada')">Entrada</button>
+      <button class="btn-salida" id="btnSalida" onclick="registrar('Salida')">Salida</button>
+    </div>
+
+    <div id="estado"></div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyhhD0yRGwxyuoUWG2xBzi-3MyLE-MVh4FJHqnEgz2er3MSLoG7XuH5CM9UuRrozBxF/exec";
+
+    const inputEmpleado = document.getElementById("empleado");
+    const selectSucursal = document.getElementById("sucursal");
+
+    // Recordar datos del empleado en el dispositivo
+    inputEmpleado.value = localStorage.getItem("gufav_checador_empleado") || "";
+    const sucursalGuardada = localStorage.getItem("gufav_checador_sucursal");
+    if (sucursalGuardada) {
+      selectSucursal.value = sucursalGuardada;
+    }
+
+    function actualizarReloj() {
+      const ahora = new Date();
+      document.getElementById("reloj").textContent = ahora.toLocaleTimeString("es-MX", { hour12: false });
+      document.getElementById("fecha").textContent = ahora.toLocaleDateString("es-MX", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+    }
+    setInterval(actualizarReloj, 1000);
+    actualizarReloj();
+
+    function mostrarEstado(mensaje, tipo) {
+      const el = document.getElementById("estado");
+      el.textContent = mensaje;
+      el.className = tipo;
+      el.style.display = "block";
+    }
+
+    function bloquearBotones(estado) {
+      document.getElementById("btnEntrada").disabled = estado;
+      document.getElementById("btnSalida").disabled = estado;
+    }
+
+    function registrar(tipo) {
+      const empleado = inputEmpleado.value.trim();
+      const sucursal = selectSucursal.value;
+
+      if (!empleado) {
+        mostrarEstado("Por favor escribe tu nombre antes de checar.", "error");
+        return;
+      }
+
+      if (!sucursal) {
+        mostrarEstado("Por favor selecciona una sucursal.", "error");
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        mostrarEstado("Tu navegador no soporta geolocalización.", "error");
+        return;
+      }
+
+      localStorage.setItem("gufav_checador_empleado", empleado);
+      localStorage.setItem("gufav_checador_sucursal", sucursal);
+
+      bloquearBotones(true);
+      mostrarEstado("Obteniendo ubicación GPS...", "info");
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          mostrarEstado("Guardando registro...", "info");
+
+          const payload = {
+            empleado: empleado,
+            sucursal: sucursal,
+            tipo: tipo,
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            precision: pos.coords.accuracy
+          };
+
+          try {
+            const resp = await fetch(SCRIPT_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            });
+            const data = await resp.json();
+
+            if (data.status === "ok") {
+              mostrarEstado(`✔ ${tipo} registrada en ${sucursal} a las ${data.hora}`, "ok");
+            } else {
+              mostrarEstado("Error al guardar: " + data.message, "error");
+            }
+          } catch (err) {
+            mostrarEstado("Error de conexión. Revisa la URL de Apps Script.", "error");
+          } finally {
+            bloquearBotones(false);
+          }
+        },
+        (err) => {
+          let msg = "No se pudo obtener el GPS.";
+          if (err.code === 1) msg = "Debes permitir el acceso a tu ubicación para checar.";
+          if (err.code === 3) msg = "Tiempo agotado buscando GPS. Intenta en un lugar más abierto.";
+          mostrarEstado(msg, "error");
+          bloquearBotones(false);
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    }
+  </script>
+</body>
+</html>
