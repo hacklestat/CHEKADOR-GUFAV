@@ -205,7 +205,16 @@
     <div class="fecha" id="fecha">Cargando fecha...</div>
 
     <label for="empleado">Nombre del empleado</label>
-    <input type="text" id="empleado" placeholder="Ej. Juan Pérez" autocomplete="name">
+    <select id="empleado">
+      <option value="" disabled selected>Seleccionar empleado</option>
+      <option value="Ana Luisa Laguna">Ana Luisa Laguna</option>
+      <option value="Fernando Morales">Fernando Morales</option>
+      <option value="Juan Antonio Hernandez">Juan Antonio Hernandez</option>
+      <option value="Carlos Abraham Rosas">Carlos Abraham Rosas</option>
+      <option value="Luz Bermudez">Luz Bermudez</option>
+      <option value="Veronica Villaseñor Vallejo">Veronica Villaseñor Vallejo</option>
+      <option value="Liss Valencia">Liss Valencia</option>
+    </select>
 
     <label for="sucursal">Sucursal / Área</label>
     <select id="sucursal">
@@ -229,13 +238,17 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyhhD0yRGwxyuoUWG2xBzi-3MyLE-MVh4FJHqnEgz2er3MSLoG7XuH5CM9UuRrozBxF/exec";
 
-    const inputEmpleado = document.getElementById("empleado");
+    const selectEmpleado = document.getElementById("empleado");
     const selectSucursal = document.getElementById("sucursal");
 
-    // Recordar datos del empleado en el dispositivo
-    inputEmpleado.value = localStorage.getItem("gufav_checador_empleado") || "";
+    // Recordar datos del empleado en el dispositivo solo si coinciden con la lista actual
+    const empleadoGuardado = localStorage.getItem("gufav_checador_empleado");
+    if (empleadoGuardado && Array.from(selectEmpleado.options).some(opt => opt.value === empleadoGuardado)) {
+      selectEmpleado.value = empleadoGuardado;
+    }
+
     const sucursalGuardada = localStorage.getItem("gufav_checador_sucursal");
-    if (sucursalGuardada) {
+    if (sucursalGuardada && Array.from(selectSucursal.options).some(opt => opt.value === sucursalGuardada)) {
       selectSucursal.value = sucursalGuardada;
     }
 
@@ -262,11 +275,11 @@
     }
 
     function registrar(tipo) {
-      const empleado = inputEmpleado.value.trim();
+      const empleado = selectEmpleado.value;
       const sucursal = selectSucursal.value;
 
       if (!empleado) {
-        mostrarEstado("Por favor escribe tu nombre antes de checar.", "error");
+        mostrarEstado("Por favor selecciona tu nombre antes de checar.", "error");
         return;
       }
 
